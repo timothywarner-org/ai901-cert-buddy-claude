@@ -74,7 +74,7 @@ You drive the buddy with four slash commands. Each one routes to the **ai901-cer
 
 | Command | What it does |
 | --- | --- |
-| `/quiz [domain=...] [bloom=...] [difficulty=...]` | One exam-realistic question, two-phase: stem and choices first, then rationale and Microsoft Learn URLs after you answer |
+| `/quiz [count=5] [domain=...] [bloom=...] [difficulty=...]` | A short quiz (default 5 questions), one at a time with progress and an end-of-quiz score. Use `count=1` for a single question |
 | `/lab [topic]` | A short, self-validating Microsoft Foundry lab with a mandatory cleanup step |
 | `/plan [confidence per domain]` | A personalized study plan ordered weakest to strongest, with Microsoft Learn module links |
 | `/explain [concept]` | A first-principles explanation grounded in Microsoft Learn |

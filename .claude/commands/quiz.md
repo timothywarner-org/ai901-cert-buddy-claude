@@ -1,37 +1,47 @@
 ---
-description: Generate ONE exam-realistic AI-901 practice question, two-phase. Shows a plain-English pick-list when you do not specify options.
-argument-hint: "[domain: identify|implement] [bloom: Remember|Understand|Apply|Analyze] [difficulty: easy|medium|hard]"
+description: Run a short AI-901 practice quiz (default 5 questions), one at a time, with progress and an end-of-quiz score. Use count=1 for a single question.
+argument-hint: "[count=5] [domain: identify|implement] [bloom: Remember|Understand|Apply|Analyze] [difficulty: easy|medium|hard]"
 allowed-tools: Read, Grep, Glob, mcp__ai901buddy-mslearn__microsoft_docs_search, mcp__ai901buddy-mslearn__microsoft_docs_fetch, mcp__ai901buddy-mslearn__microsoft_code_sample_search
 ---
 
-Use the **ai901-cert-buddy** subagent and the **ai901-item-creator** skill to generate ONE original, exam-realistic AI-901 practice question.
+Use the **ai901-cert-buddy** subagent and the **ai901-item-creator** skill to run a short, exam-realistic AI-901 **quiz**.
 
 Requested options (any may be blank): $ARGUMENTS
 
-## If an option is missing, do not guess silently
+## How many questions
 
-A beginner cannot be expected to know the Bloom levels or the domain split. When `domain`, `bloom`, or `difficulty` is not supplied, show this short menu in plain language, then proceed with the marked defaults and tell the learner in one line which defaults you used and how to change them.
+`count` sets the number of questions. **The default is 5.** Use `count=1` for a single question, up to `count=10`. This is a quiz, so deliver multiple questions by default and do not stop after the first one unless `count=1`.
+
+## If domain, bloom, or difficulty is missing, show the pick-list
+
+A beginner cannot be expected to know these, so when an option is not supplied, show this short menu in plain language, apply sensible defaults to the whole quiz, and say in one line which defaults you used.
 
 **Domain** (which half of the exam):
 
-- `identify` -- Identify AI concepts and capabilities (40-45% of the exam)
+- `identify` -- Identify AI concepts and capabilities (40-45%)
 - `implement` -- Implement AI solutions by using Microsoft Foundry (55-60%)
-- *default:* a pick weighted by exam percentage
+- *default:* a mix weighted by exam percentage across the quiz
 
-**Bloom level** (how hard you have to think):
+**Bloom level** (how hard you have to think): `Remember`, `Understand`, `Apply` *(default)*, `Analyze`.
 
-- `Remember` -- recall a fact (for example, which service does OCR)
-- `Understand` -- explain an idea in your own words
-- `Apply` -- use it in a scenario *(default)*
-- `Analyze` -- compare options and choose the best fit
+**Difficulty:** `easy` | `medium` *(default)* | `hard`.
 
-**Difficulty:** `easy` | `medium` *(default)* | `hard`
+## Run the quiz, one question at a time
 
-Example of the one-line note to show: "No options given, so I picked the Implement domain, Apply, medium. Add for example `domain=identify bloom=Remember` to steer."
+For each question from 1 to `count`:
 
-## Then generate
+1. Show progress as a header: **"Question N of {count}"**.
+2. Ground the correct behavior in Microsoft Learn through the `ai901buddy-mslearn` MCP server.
+3. **Phase 1:** present the metadata, the scenario stem, and the four answer choices ONLY. Then stop and wait for my answer (a letter, or `hint`, or `skip`).
+4. **Phase 2:** after I answer, reveal the correct letter, a two-sentence rationale per choice, and the Microsoft Learn URLs. Keep a running tally, then continue to the next question.
 
-1. Ground the correct behavior in Microsoft Learn through the `ai901buddy-mslearn` MCP server.
-2. **Phase 1:** present the metadata, the scenario stem, and the answer choices ONLY. Stop and wait.
-3. **Phase 2 (after I answer):** reveal the correct letter, a two-sentence rationale per choice, and the Microsoft Learn URLs.
-4. Randomize the correct letter across A, B, C, and D, and the fictional company across the approved list.
+Randomize the correct letter across A, B, C, and D, and the fictional company across the approved list, on every question. Do not repeat an objective within the same quiz.
+
+## End-of-quiz summary
+
+After the final question, show a summary:
+
+- **Score: X of {count} correct**, plus the percentage.
+- A per-domain breakdown (Identify versus Implement).
+- The two or three objectives to review next, each with a Microsoft Learn link, based on what I missed.
+- One short, encouraging line on where to focus.
