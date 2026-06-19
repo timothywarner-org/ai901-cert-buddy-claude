@@ -1,0 +1,44 @@
+# Dependabot version updates for AI-901 Cert Buddy.
+# Low-noise: weekly, grouped into one PR per ecosystem, labeled, prefixed.
+# Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates
+version: 2
+updates:
+  # GitHub Actions in the CI workflow. Keeps pinned action SHAs current and
+  # preserves the trailing version comment (for example, "# v1").
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(actions)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # Python dependencies for the FastMCP server (mcp-server/requirements.txt).
+  - package-ecosystem: "pip"
+    directory: "/mcp-server"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "chore(pip)"
+      include: "scope"
+    groups:
+      python-deps:
+        patterns:
+          - "*"
