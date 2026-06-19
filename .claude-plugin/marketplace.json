@@ -1,0 +1,19 @@
+{
+  "name": "techtrainertim-cert-buddies",
+  "owner": {
+    "name": "Tim Warner",
+    "email": "timothywarner316@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "ai901-cert-buddy",
+      "description": "AI-901 study buddy for Claude Code: grounded questions, Microsoft Foundry labs, and study plans.",
+      "source": {
+        "type": "github",
+        "owner": "timothywarner-org",
+        "repo": "ai901-cert-buddy-claude",
+        "ref": "main"
+      }
+    }
+  ]
+}
