@@ -32,3 +32,9 @@ __pycache__/
 # NOTE: .claude/ and .mcp.json are intentionally tracked.
 # They ARE the project (subagents, commands, skills, hooks, MCP config),
 # so learners get the whole buddy on clone.
+
+# Keep the workspace MCP config tracked so Microsoft Learn grounding is turnkey
+# in VS Code. This overrides a global ignore of .vscode/ on the author's machine.
+!.vscode/
+.vscode/*
+!.vscode/mcp.json
