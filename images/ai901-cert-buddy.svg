@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="AI-901 Cert Buddy, Claude Code Edition">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1A33"/>
+      <stop offset="0.55" stop-color="#0B3D75"/>
+      <stop offset="1" stop-color="#0078D4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0C24B"/>
+      <stop offset="1" stop-color="#C98A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="10" fill="#D17A22"/>
+  <text x="90" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" fill="#FFFFFF">AI-901 Cert Buddy</text>
+  <text x="92" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#BFE0FF">Claude Code Edition</text>
+  <text x="92" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#E8F1FB">Grounded questions, Foundry labs, and study plans</text>
+  <text x="92" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#9FC6EC">CLAUDE.md  -  Skills  -  Subagents  -  Slash commands  -  Hooks  -  MCP</text>
+  <rect x="80" y="556" width="742" height="56" rx="12" fill="#0A1A33" fill-opacity="0.45"/>
+  <rect x="80" y="556" width="8" height="56" rx="2" fill="url(#gold)"/>
+  <text x="108" y="592" font-family="Consolas, monospace" font-size="27" font-weight="600" fill="#FFFFFF">github.com/timothywarner-org/ai901-cert-buddy-claude</text>
+  <g transform="translate(1060,300)">
+    <polygon points="-44,72 -12,72 -24,168 -58,150" fill="url(#gold)"/>
+    <polygon points="44,72 12,72 24,168 58,150" fill="url(#gold)"/>
+    <polygon points="-44,72 -12,72 -12,104 -44,104" fill="#9C6A1E"/>
+    <polygon points="44,72 12,72 12,104 44,104" fill="#9C6A1E"/>
+    <circle r="120" fill="url(#gold)"/>
+    <circle r="106" fill="#0A1A33"/>
+    <circle r="97" fill="none" stroke="#BFE0FF" stroke-width="2"/>
+    <circle r="120" fill="none" stroke="#9C6A1E" stroke-width="2"/>
+    <text x="0" y="-52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F0C24B">CERTIFICATION PREP</text>
+    <text x="0" y="16" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="800" fill="#FFFFFF">AI-901</text>
+    <text x="0" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#BFE0FF">AZURE AI</text>
+    <text x="0" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#9FC6EC">FUNDAMENTALS</text>
+  </g>
+</svg>

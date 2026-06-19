@@ -213,6 +213,54 @@ def generate_item(domain: str = "implement", topic: str = "") -> dict[str, Any]:
         return {"isError": True, "message": "Model did not return valid JSON.", "raw": text}
 
 
+@mcp.tool()
+def grade_lab(answer_key: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any]:
+    """Grade a lab submission against a canonical answer key.
+
+    answer_key follows labs/README.md: a total_points integer and a checks list
+    of {id, description, expected, points}. submission maps each check id to the
+    value the learner observed. Comparison is case-insensitive and trimmed, so
+    the grading stays transparent and easy to audit and extend.
+    """
+    checks = answer_key.get("checks", [])
+    if not isinstance(checks, list) or not checks:
+        return {"isError": True, "message": "answer_key.checks must be a non-empty list."}
+
+    def _norm(value: Any) -> str:
+        return str(value).strip().casefold()
+
+    results: list[dict[str, Any]] = []
+    earned = 0
+    possible = 0
+    for check in checks:
+        cid = check.get("id")
+        points = int(check.get("points", 0))
+        possible += points
+        submitted = submission.get(cid)
+        passed = submitted is not None and _norm(submitted) == _norm(check.get("expected"))
+        if passed:
+            earned += points
+        results.append({
+            "id": cid,
+            "description": check.get("description", ""),
+            "expected": check.get("expected"),
+            "submitted": submitted,
+            "points": points,
+            "passed": passed,
+        })
+
+    total = answer_key.get("total_points") or possible
+    percent = round(100 * earned / total, 1) if total else 0.0
+    return {
+        "earned_points": earned,
+        "total_points": total,
+        "percent": percent,
+        "passed_count": sum(1 for r in results if r["passed"]),
+        "check_count": len(results),
+        "results": results,
+    }
+
+
 # --- Resources ------------------------------------------------------------
 
 

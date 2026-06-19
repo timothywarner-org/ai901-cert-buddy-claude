@@ -1,0 +1,7 @@
+# cert-buddy-mcp dependencies
+# The MCP Python SDK (FastMCP lives in mcp.server.fastmcp).
+mcp>=1.2.0
+
+# Optional: only needed for the generate_item tool, which calls Claude.
+# The server runs without it; generate_item degrades to a clear message.
+anthropic>=0.39.0

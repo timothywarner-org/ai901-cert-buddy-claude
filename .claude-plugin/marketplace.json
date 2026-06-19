@@ -7,11 +7,12 @@
   "plugins": [
     {
       "name": "ai901-cert-buddy",
-      "description": "AI-901 study buddy for Claude Code: grounded questions, Microsoft Foundry labs, and study plans.",
+      "description": "AI-901 study buddy for Claude Code: grounded questions, gradable Microsoft Foundry labs, study plans, and a FastMCP server.",
       "source": {
         "type": "github",
         "owner": "timothywarner-org",
         "repo": "ai901-cert-buddy-claude",
+        "path": "plugin/ai901-cert-buddy",
         "ref": "main"
       }
     }

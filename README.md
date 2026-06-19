@@ -256,3 +256,26 @@ pip install -r mcp-server/requirements.txt
 ```
 
 Then Claude Code starts it automatically from `.mcp.json`.
+
+## Install as a plugin
+
+The whole buddy is packaged as an installable Claude Code plugin under `plugin/ai901-cert-buddy/`, generated from the project primitives by `scripts/build-plugin.ps1` (or `scripts/build-plugin.sh`). The marketplace manifest is `.claude-plugin/marketplace.json`.
+
+```text
+/plugin marketplace add timothywarner-org/ai901-cert-buddy-claude
+/plugin install ai901-cert-buddy
+```
+
+Re-run the build script after editing any agent, command, skill, hook, or the MCP server, then commit.
+
+## Gradable labs
+
+`/lab` saves each lab as a gradable document under `labs/<slug>/`: a learner-facing `lab.md` plus a canonical `answer-key.json`. Record your results in `labs/<slug>/submission.json` and run `/grade <slug>`. The cert-buddy MCP tool `grade_lab` compares your submission against the key and returns a score with a per-check breakdown. The schema is in [`labs/README.md`](labs/README.md).
+
+## Friendlier slash commands
+
+Every command enumerates its options, and when you run one bare it shows a plain-English pick-list (for example, what each Bloom level means) so a beginner never has to guess. Run `/quiz` and accept the defaults, or pass `domain=identify bloom=Remember` to steer.
+
+## Social preview
+
+The banner at `images/ai901-cert-buddy.png` is sized 1280x640 to double as the GitHub social-preview card. To enable it, upload that file once under **Settings > General > Social preview** (GitHub does not expose this as a file in the repo).

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ai901buddy-mslearn": { "type": "http", "url": "https://learn.microsoft.com/api/mcp" },
+    "cert-buddy": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/cert_buddy_mcp.py"]
+    }
+  }
+}

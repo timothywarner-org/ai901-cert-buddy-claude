@@ -1,0 +1,94 @@
+[
+  {
+    "id": 1,
+    "domain": "identify",
+    "objective": "Identify guiding principles for responsible AI",
+    "stem": "A company plans to publish a generative AI chat assistant. The team wants to make sure the assistant treats all customer groups equitably. Which Microsoft responsible AI principle should the team apply?",
+    "choices": {
+      "A": "Fairness",
+      "B": "Reliability and safety",
+      "C": "Privacy and security",
+      "D": "Transparency"
+    },
+    "answer": "A",
+    "rationale": {
+      "A": "Fairness is the principle that an AI system should treat all people equitably and avoid bias against any group. It is the principle that directly addresses equitable treatment across customer groups.",
+      "B": "Reliability and safety concerns consistent, dependable operation under expected and unexpected conditions. It does not specifically address equitable treatment across groups.",
+      "C": "Privacy and security concerns protecting data and respecting consent. It does not address equitable treatment across groups.",
+      "D": "Transparency concerns making systems understandable and their limitations clear. It does not directly address equitable treatment across groups."
+    },
+    "references": [
+      "https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai",
+      "https://learn.microsoft.com/training/modules/responsible-ai-principles/"
+    ]
+  },
+  {
+    "id": 2,
+    "domain": "identify",
+    "objective": "Identify computer vision workloads",
+    "stem": "A logistics company needs to read printed shipping labels from scanned images and return the text. Which Azure AI service should the company use?",
+    "choices": {
+      "A": "Azure AI Vision",
+      "B": "Azure AI Language",
+      "C": "Azure AI Speech",
+      "D": "Azure AI Translator"
+    },
+    "answer": "A",
+    "rationale": {
+      "A": "Azure AI Vision provides optical character recognition that extracts printed and handwritten text from images. It is the service designed to read text from scanned labels.",
+      "B": "Azure AI Language analyzes written text that has already been digitized. It does not extract text from images.",
+      "C": "Azure AI Speech transcribes spoken audio. It does not read text from images.",
+      "D": "Azure AI Translator converts text between languages. It does not extract text from images."
+    },
+    "references": [
+      "https://learn.microsoft.com/azure/ai-services/computer-vision/overview-ocr",
+      "https://learn.microsoft.com/azure/ai-services/computer-vision/overview"
+    ]
+  },
+  {
+    "id": 3,
+    "domain": "implement",
+    "objective": "Implement secure authentication for Microsoft Foundry solutions",
+    "stem": "A developer writes Python code that calls a Microsoft Foundry project. The organization requires that no secrets appear in source code. Which authentication approach should the developer use?",
+    "choices": {
+      "A": "Keyless authentication with Microsoft Entra ID by using DefaultAzureCredential",
+      "B": "An API key stored in the script",
+      "C": "An API key passed as a command-line argument",
+      "D": "A connection string committed to the repository"
+    },
+    "answer": "A",
+    "rationale": {
+      "A": "DefaultAzureCredential authenticates through Microsoft Entra ID and keeps secrets out of source code. It is the recommended keyless pattern for Foundry and Azure SDK code.",
+      "B": "An API key stored in the script places a secret in source code, which the requirement prohibits.",
+      "C": "An API key passed on the command line still exposes a secret and can be captured in shell history.",
+      "D": "A committed connection string places a secret in the repository, which the requirement prohibits."
+    },
+    "references": [
+      "https://learn.microsoft.com/azure/ai-foundry/how-to/develop/sdk-overview",
+      "https://learn.microsoft.com/python/api/overview/azure/identity-readme"
+    ]
+  },
+  {
+    "id": 4,
+    "domain": "implement",
+    "objective": "Implement natural language processing solutions",
+    "stem": "A support team wants to score the sentiment of incoming customer email as positive, neutral, or negative. Which Azure AI service should the team use?",
+    "choices": {
+      "A": "Azure AI Language",
+      "B": "Azure AI Vision",
+      "C": "Azure AI Document Intelligence",
+      "D": "Azure AI Speech"
+    },
+    "answer": "A",
+    "rationale": {
+      "A": "Azure AI Language provides sentiment analysis that classifies text as positive, neutral, or negative. It is the service built for this natural language task.",
+      "B": "Azure AI Vision analyzes images, not the meaning of written text.",
+      "C": "Azure AI Document Intelligence extracts structure and fields from documents. It does not score sentiment.",
+      "D": "Azure AI Speech transcribes audio. It does not score the sentiment of written email."
+    },
+    "references": [
+      "https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview",
+      "https://learn.microsoft.com/azure/ai-services/language-service/overview"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "ai901-cert-buddy",
+  "version": "0.3.0",
+  "description": "AI-901 (Microsoft Azure AI Fundamentals) study buddy for Claude Code: grounded practice questions, gradable Microsoft Foundry labs, and study plans, with a FastMCP server (tools, resources, prompts), Microsoft Learn MCP grounding, and deterministic hook guardrails.",
+  "author": "Tim Warner <timothywarner316@gmail.com>",
+  "homepage": "https://techtrainertim.com",
+  "license": "MIT",
+  "keywords": [
+    "ai-901",
+    "azure",
+    "azure-ai-fundamentals",
+    "certification",
+    "microsoft-learn",
+    "mcp",
+    "study-buddy",
+    "claude-code"
+  ]
+}

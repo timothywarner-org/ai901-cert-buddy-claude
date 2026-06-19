@@ -317,3 +317,14 @@ Requirements:
 4. Output by using output_format exactly.
 5. Randomize the WWL-approved fictional company name (full list embedded above). Use the full company name on every mention.
 ```
+
+
+## Gradable output (labs/<slug>/) -- required
+
+Every lab must be emitted as a gradable document, not just printed in chat. Save two files under `labs/<slug>/`, where `<slug>` is a short kebab-case name derived from the objective (for example, `vision-ocr-01`):
+
+1. **`labs/<slug>/lab.md`** -- the learner-facing lab: objective, prerequisites, numbered steps with keyless auth via Microsoft Entra ID (`DefaultAzureCredential`), a validation gate after each major step, troubleshooting, and a mandatory cleanup step. Cite Microsoft Learn URLs for every service and command.
+
+2. **`labs/<slug>/answer-key.json`** -- the canonical answer key, following the schema in `labs/README.md`. Provide a `checks` array; each check has a stable `id`, a `description`, an `expected` value the grader can compare against (keep it short and unambiguous, for example `"yes"`, a resource kind, or a literal string the learner should see), and `points`. The `points` must sum to `total_points`.
+
+Design each check so it maps to a validation gate in `lab.md`, and so a learner can fill in `labs/<slug>/submission.json` by recording one value per check `id`. After writing both files, tell the learner where they were saved and that `/grade <slug>` will score a submission against the answer key. Do not reveal the answer key values inside `lab.md`; the key lives only in `answer-key.json`.
