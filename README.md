@@ -234,3 +234,25 @@ ai901-cert-buddy-claude/
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Security:** See [SECURITY.md](SECURITY.md)
 - **Maintainer:** Tim Warner, [TechTrainerTim.com](https://TechTrainerTim.com)
+
+## What is new in v0.2: a custom MCP server and a deeper Claude Code surface
+
+Version 0.2 turns the buddy from a clean port into a full reference build. New in the box:
+
+- **A custom MCP server** in [`mcp-server/`](mcp-server/README.md), built on the **MCP Python SDK (FastMCP)**, exposing all three core MCP primitives at once: tools (`score_answer`, `validate_item`, `next_question`), resources (`certbuddy://domains`, `certbuddy://progress`, `certbuddy://bank/{domain}`), and prompts (`quiz`, `exam`). One optional tool, `generate_item`, uses the **Anthropic Python SDK** to author a fresh item when `ANTHROPIC_API_KEY` is set.
+- **Four hook events** now: `SessionStart` and `UserPromptSubmit` keep grounding and WWL rules in front of the model, on top of the `PreToolUse` policy gate and `PostToolUse` citation audit.
+- **A Cert Coach output style** that sets the study-coach voice.
+- **Turnkey Microsoft Learn grounding** that travels with the repo: `.mcp.json` for Claude Code and `.vscode/mcp.json` for VS Code, both with no API key.
+- **Modular memory:** `CLAUDE.md` imports `.claude/rules/grounding.md`.
+
+New to the repo? Start with the [**TUTORIAL**](TUTORIAL.md) for a hands-on first fifteen minutes.
+
+### Enabling the local server
+
+The Microsoft Learn MCP needs nothing. The local `cert-buddy` server needs its Python dependency once:
+
+```bash
+pip install -r mcp-server/requirements.txt
+```
+
+Then Claude Code starts it automatically from `.mcp.json`.

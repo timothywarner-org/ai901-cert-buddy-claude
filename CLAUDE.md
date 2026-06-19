@@ -74,3 +74,20 @@ The **grounding-verifier** subagent independently checks that generated content 
 ## Author
 
 Tim Warner, TechTrainerTim.com. MIT licensed.
+
+## Imported rules
+
+@.claude/rules/grounding.md
+
+## Project layout (v0.2 additions)
+
+Beyond the core `.claude/` primitives, this repository now includes:
+
+- A custom MCP server in `mcp-server/` (server id `cert-buddy`), built on the MCP Python SDK (FastMCP). It exposes tools (`score_answer`, `validate_item`, `next_question`, and the optional `generate_item`), resources (`certbuddy://domains`, `certbuddy://progress`, `certbuddy://bank/{domain}`), and prompts (`quiz`, `exam`). It is the scoring and interaction layer; **Microsoft Learn remains the source of truth.**
+- Two more hooks: `session-start.py` (**SessionStart**) and `prompt-context.py` (**UserPromptSubmit**), which keep the grounding and WWL rules in front of the model on every session and every prompt.
+- A **Cert Coach** output style in `.claude/output-styles/`.
+- A workspace MCP config at `.vscode/mcp.json` so the Microsoft Learn MCP is turnkey in VS Code as well as Claude Code.
+
+## Turnkey grounding (non-negotiable)
+
+The Microsoft Learn MCP connection **travels with this repository** in `.mcp.json` (Claude Code) and `.vscode/mcp.json` (VS Code). A clone is grounded out of the box with no API key. All AI-901 content is grounded **100 percent at Microsoft Learn first**, and every practice item follows the **Microsoft Worldwide Learning (WWL)** exam-writing rules. The agent and skills never substitute generic web search for Microsoft Learn.

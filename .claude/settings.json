@@ -1,14 +1,49 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "Hooks turn the buddy's promises into guarantees. PreToolUse runs policy-gate.py before any Bash command and blocks destructive ones. PostToolUse runs citation-audit.py after every Microsoft Learn MCP call and logs the query plus returned URLs to .cert-buddy/audit.log. Both use $CLAUDE_PROJECT_DIR so they resolve no matter where Claude Code is launched.",
+  "_comment": "Project settings for AI-901 Cert Buddy. Four hook events make the buddy's promises deterministic; the project MCP servers are enabled by default; the Cert Coach output style sets the study-coach voice; least-privilege permissions keep the agent on rails. Hook commands use 'python' for Windows-first turnkey; on macOS or Linux you may need 'python3'.",
+  "enableAllProjectMcpServers": true,
+  "outputStyle": "Cert Coach",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "mcp__ai901buddy-mslearn",
+      "mcp__cert-buddy"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git clean:*)"
+    ]
+  },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/prompt-context.py\""
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/policy-gate.py\""
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/policy-gate.py\""
           }
         ]
       }
@@ -19,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/citation-audit.py\""
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/citation-audit.py\""
           }
         ]
       }

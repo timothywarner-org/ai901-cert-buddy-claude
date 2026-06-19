@@ -1,10 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/mcp.json",
-  "_comment": "Project-level MCP servers for AI-901 Cert Buddy. One server, no secrets. The Microsoft Learn MCP is a remote HTTP endpoint that needs no API key, login, or sign-up, which is exactly why it makes a clean classroom demo. It exposes microsoft_docs_search, microsoft_docs_fetch, and microsoft_code_sample_search.",
+  "_comment": "Project-level MCP servers for AI-901 Cert Buddy. These travel with the repo, so a clone is turnkey. ai901buddy-mslearn is the free Microsoft Learn HTTP server (no key) that grounds all content. cert-buddy is the local FastMCP server in mcp-server/ that adds scoring, validation, progress, and quiz prompts. Run 'pip install -r mcp-server/requirements.txt' once so the local server can start.",
   "mcpServers": {
     "ai901buddy-mslearn": {
       "type": "http",
       "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "cert-buddy": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["mcp-server/cert_buddy_mcp.py"]
     }
   }
 }
